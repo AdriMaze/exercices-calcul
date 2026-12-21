@@ -1,0 +1,280 @@
+% ============================================================
+%  Préambule : paquets, style, macros, structure figée
+% ============================================================
+
+% --- Langue & polices ---------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{libertinus}                 % texte + maths (serif)
+\usepackage[sfdefault=false,scale=0.9]{FiraSans} % titres, étiquettes
+\newcommand{\ui}{\fontfamily{FiraSans-TLF}\selectfont} % police "interface"
+\usepackage{microtype}
+
+% --- Mise en page --------------------------------------------
+\usepackage[a4paper,top=2.4cm,bottom=2.2cm,left=2.2cm,right=2.2cm,
+            headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% --- Maths ---------------------------------------------------
+\usepackage{amsmath,mathtools}
+\usepackage{cancel}
+
+% --- Graphiques ----------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- Boîtes, couleurs, liens ---------------------------------
+
+\usepackage[most]{tcolorbox}
+\usepackage{etoolbox}
+\usepackage{xfp}
+\usepackage{tabularx,booktabs}
+\usepackage{adjustbox}
+\usepackage[table]{xcolor}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Adriel Mazère},pdftitle={Exercices de calcul -- Macroéconomie L2}}
+
+% ============================================================
+%  Palette
+% ============================================================
+\definecolor{encre}{HTML}{263142}     % texte foncé
+\definecolor{gris}{HTML}{667085}      % texte secondaire
+\definecolor{fond}{HTML}{F1F4F9}      % fonds clairs
+\definecolor{accent}{HTML}{4A6FB5}    % bleu bleuet (identité)
+\definecolor{bandeauA}{HTML}{D3E3FA}  % dégradé des bandeaux : bleu clair
+\definecolor{bandeauB}{HTML}{E9DDF8}  %                         -> lavande
+\colorlet{bandeau}{bandeauA}
+\definecolor{ct}{HTML}{3F95CF}        % court terme  (bleu)
+\definecolor{mt}{HTML}{E2963A}        % moyen terme  (orange doux)
+\definecolor{lt}{HTML}{3DA77A}        % long terme   (vert)
+\definecolor{choc}{HTML}{DD6260}      % chocs        (corail)
+\definecolor{corr}{HTML}{2F9468}      % corrigé
+\definecolor{etoile}{HTML}{F0AE2E}
+
+\color{encre}
+
+% --- En-tête / pied -----------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\ui\footnotesize\color{gris}Macroéconomie L2 \textbullet{} Exercices de calcul \textbullet{} Adriel Mazère}
+\fancyhead[R]{\ui\footnotesize\color{gris}\nouppercase{\leftmark}}
+\fancyfoot[C]{\ui\footnotesize\color{gris}\thepage}
+\newcommand{\lienSommaire}{\hyperlink{sommaire}{\ui\footnotesize\color{accent}\faArrowUp\ Sommaire}}
+\newcommand{\lienPartie}{\ifnum\value{partie}>0
+  \hyperlink{partie\thepartie}{\ui\footnotesize\color{accent}Partie \thepartie\ \faArrowUp}\fi}
+\fancyfoot[L]{\lienSommaire}
+\fancyfoot[R]{\lienPartie}
+\fancypagestyle{ouverture}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\lienSommaire}%
+  \fancyfoot[C]{\ui\footnotesize\color{gris}\thepage}}
+
+% ============================================================
+%  Notations
+% ============================================================
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Mbar}{\bar{M}}
+\newcommand{\Md}{M^{d}}
+\newcommand{\yd}{y^{d}}
+\newcommand{\ys}{y^{s}}
+\newcommand{\CT}{_{\mathrm{CT}}}
+\newcommand{\MT}{_{\mathrm{MT}}}
+\newcommand{\LT}{_{\mathrm{LT}}}
+\newcommand{\WP}{\frac{W}{P}}
+\newcommand{\MP}{\frac{\Mbar}{P}}
+\newcommand{\vei}{\text{(v.e.i.)}}
+
+% ============================================================
+%  Étoiles : \etoiles{2.5}  (0.5 à 5, pas de 0.5)
+% ============================================================
+\DeclareRobustCommand{\etoiles}[1]{%
+  \begingroup
+  \edef\nbpleines{\fpeval{trunc(#1)}}%
+  \edef\demi{\fpeval{#1-trunc(#1) > 0.2}}%
+  \edef\nbvides{\fpeval{5-trunc(#1)-(#1-trunc(#1) > 0.2)}}%
+  \ifnum\nbpleines>0 \foreach\i in {1,...,\nbpleines}{\faStar}\fi
+  \ifnum\demi=1 \faStarHalf*\fi
+  \ifnum\nbvides>0 \foreach\i in {1,...,\nbvides}{\faStar[regular]}\fi
+  \endgroup}
+
+% ============================================================
+%  Éléments graphiques
+% ============================================================
+% Pastille : \pastille{couleur}{texte}
+\newcommand{\pastille}[2]{%
+  \tikz[baseline=(t.base)]\node[fill=#1,text=white,rounded corners=6pt,
+    inner xsep=6pt,inner ysep=2.5pt,font=\ui\footnotesize\bfseries] (t) {#2};}
+
+% Titre d'étape : \etape{couleur}{numéro}{titre}
+\newcommand{\etape}[3]{%
+  \par\smallskip
+  \noindent\tikz[baseline=(n.base)]\node[circle,fill=#1,text=white,
+    minimum size=20pt,inner sep=0pt,font=\ui\bfseries] (n) {#2};%
+  \hspace{6pt}{\ui\large\bfseries\color{#1!80!black}#3}%
+  \par\nobreak\vspace{-2pt}%
+  {\color{#1!35}\rule{\linewidth}{0.8pt}}\par\nobreak\vspace{-7pt}}
+
+% Étiquette de rubrique : \rubrique{couleur}{titre}
+\newcommand{\rubrique}[2]{%
+  \par\smallskip\noindent{\ui\small\bfseries\color{#1}\MakeUppercase{#2}}\par\nobreak}
+
+% ============================================================
+%  Mode corrigé : \corrigetrue dans main.tex pour l'afficher
+% ============================================================
+\newif\ifcorrige
+\corrigefalse
+
+% ============================================================
+%  Structure d'un exercice (figée)
+% ============================================================
+\newcounter{partie}
+\newcounter{exo}[partie]
+\renewcommand{\theexo}{\arabic{partie}.\arabic{exo}}
+
+% \Partie{Titre} : page d'ouverture d'une partie + sommaire de la partie
+\makeatletter
+\newcommand{\Partie}[1]{%
+  \clearpage
+  \refstepcounter{partie}%
+  \hypertarget{partie\thepartie}{}%
+  \markboth{Partie \thepartie}{}%
+  \addcontentsline{toc}{part}{\thepartie.~#1}%
+  \thispagestyle{ouverture}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \shade[left color=bandeauA,right color=bandeauB] (current page.north west) rectangle
+      ([yshift=-11cm]current page.north east);
+    \node[anchor=north west,text=encre,align=left,font=\ui]
+      at ([xshift=2.2cm,yshift=-5cm]current page.north west)
+      {{\large\bfseries\color{accent} PARTIE \thepartie}\\[10pt]
+       {\fontsize{28}{32}\selectfont\bfseries #1}};
+  \end{tikzpicture}\par
+  \vspace*{8.2cm}%
+  {\ui\small\bfseries\color{accent}EXERCICES DE LA PARTIE}\par\smallskip
+  {\ui\@starttoc{ex\thepartie}}}
+\makeatother
+
+% \begin{exercice}{Titre}{étoiles}
+% --- Temps indicatif par niveau : t = 13,57 + 1,057 x 1,825^(étoiles) (exponentiel ; 15 min à 1/2, 20 à 3, 25 à 4, 35 à 5)
+\newcommand{\tempsexo}[1]{\csname tps@#1\endcsname}
+\expandafter\def\csname tps@0.5\endcsname{15}
+\expandafter\def\csname tps@1\endcsname{16}
+\expandafter\def\csname tps@1.5\endcsname{16}
+\expandafter\def\csname tps@2\endcsname{17}
+\expandafter\def\csname tps@2.5\endcsname{18}
+\expandafter\def\csname tps@3\endcsname{20}
+\expandafter\def\csname tps@3.5\endcsname{22}
+\expandafter\def\csname tps@4\endcsname{25}
+\expandafter\def\csname tps@4.5\endcsname{29}
+\expandafter\def\csname tps@5\endcsname{35}
+
+\newenvironment{exercice}[2]{%
+  \clearpage
+  \refstepcounter{exo}%
+  \label{exo:\theexo}%
+  \markboth{Exercice \theexo}{}%
+  \addcontentsline{ex\thepartie}{section}{%
+    \protect\numberline{\theexo}%
+    \texorpdfstring{\protect\makebox[2.5cm][l]{\color{etoile}\etoiles{#2}}}{}#1}%
+  \begin{tcolorbox}[enhanced,colframe=bandeauA,arc=6pt,
+      interior style={left color=bandeauA,right color=bandeauB},
+      boxrule=0pt,left=12pt,right=12pt,top=10pt,bottom=10pt]
+    \color{encre}\ui
+    {\footnotesize\bfseries\color{accent}EXERCICE \theexo}\hfill
+    {\footnotesize\color{gris}\faClock[regular]~Temps : \tempsexo{#2}~min}\quad
+    {\color{etoile}\large\etoiles{#2}}\par\vspace{2pt}
+    {\LARGE\bfseries #1}
+  \end{tcolorbox}%
+  \vspace{4pt}%
+}{\par}
+
+% --- Équations : \Equations{IS}{LM}{FP}{PD}{SD}{valeurs}{remarques}
+\newcommand{\eqlab}[1]{\pastille{accent}{#1}}
+\newcommand{\Equations}[7]{%
+  \rubrique{accent}{Équations}
+  \begin{tcolorbox}[colback=fond,colframe=fond,arc=4pt,boxrule=0pt,
+      left=10pt,right=10pt,top=6pt,bottom=6pt]
+  \renewcommand{\arraystretch}{1.6}%
+  \begin{tabular}{@{}l@{\hspace{10pt}}l@{}}
+    \eqlab{IS} & $#1$ \\
+    \eqlab{LM} & $#2$ \\
+    \eqlab{FP} & $#3$ \\
+    \eqlab{PD} & $#4$ \\
+    \eqlab{SD} & $#5$
+  \end{tabular}\par\smallskip
+  {\small Valeurs initiales (exogènes et paramètres) : $#6$.\ifstrempty{#7}{}{\par #7}}
+  \end{tcolorbox}}
+
+% --- Préliminaire --------------------------------------------
+% \Preliminaire{valeurs de l'équilibre initial}
+\newcommand{\Preliminaire}[1]{%
+  \etape{accent}{0}{Préliminaire}
+  Calculer la quasi-demande $\yd$ et la quasi-offre $\ys$, puis montrer que
+  l'équilibre de long terme initial est
+  $\let\frac\tfrac #1$.\par}
+
+% --- Introduction du / des choc(s) ---------------------------
+% \Chocs{contexte}{choc(s)}
+\newcommand{\Chocs}[2]{%
+  \rubrique{choc}{Choc(s)}
+  L'économie est initialement à l'équilibre de long terme. #1
+  \begin{tcolorbox}[enhanced,colback=choc!6,colframe=choc!6,arc=4pt,
+      boxrule=0pt,borderline west={3pt}{0pt}{choc},
+      left=10pt,right=10pt,top=5pt,bottom=5pt]
+    {\ui\small\bfseries\color{choc}\faBolt\ Choc(s)}\quad #2
+  \end{tcolorbox}}
+
+% --- Les trois horizons --------------------------------------
+\newcommand{\QAnalyse}{Analyse rapide ; préciser les indéterminations éventuelles.}
+\newcommand{\QGraphique}{Analyse graphique, en précisant si besoin
+  les relations entre les chocs.}
+\newlist{questions}{enumerate}{1}
+\setlist[questions]{label={\ui\bfseries\alph*)},leftmargin=18pt,
+  topsep=1pt,itemsep=0pt}
+
+\newcommand{\CourtTerme}{%
+  \etape{ct}{1}{Court terme}
+  \begin{questions}
+    \item Calculer $\dd y\CT \;(=\dd \yd\CT)$, $\dd \ys\CT$, $\dd R\CT$ et $\dd n\CT$.
+    \item \QAnalyse
+    \item \QGraphique
+  \end{questions}}
+
+\newcommand{\MoyenTerme}{%
+  \etape{mt}{2}{Moyen terme}
+  \begin{questions}
+    \item Calculer $\dd y\MT$, $\dd P\MT$, $\dd R\MT$, $\dd n\MT$
+          et $\dd\big(\WP\big)\MT$.
+    \item \QAnalyse
+    \item \QGraphique
+  \end{questions}}
+
+\newcommand{\LongTerme}{%
+  \etape{lt}{3}{Long terme}
+  \begin{questions}
+    \item Calculer $\dd y\LT$, $\dd\big(\WP\big)\LT$, $\dd P\LT$,
+          $\dd W\LT$, $\dd R\LT$ et $\dd n\LT$.
+    \item \QAnalyse
+    \item \QGraphique
+  \end{questions}}
+
+% --- Corrigé (masqué sauf \corrigetrue) ----------------------
+\newtcolorbox{corrigebox}{enhanced,breakable,colback=corr!5,colframe=corr!5,
+  arc=4pt,boxrule=0pt,borderline west={3pt}{0pt}{corr},
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before upper={{\ui\small\bfseries\color{corr}\faCheckCircle\ Corrigé}\par}}
+\usepackage{environ}
+\NewEnviron{corrige}{\ifcorrige\begin{corrigebox}\BODY\end{corrigebox}\fi}
+\newcommand{\ptA}{\par\smallskip{\ui\bfseries a)}~}
+\newcommand{\ptB}{\par\smallskip{\ui\bfseries b)}~}
+\newcommand{\ptC}{\par\smallskip{\ui\bfseries c)}~}
+
+% --- Sommaire compact ----------------------------------------
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0.8em}{2.4em}}
+\makeatother

@@ -1,0 +1,69 @@
+% ============================================================
+%  Conseils de méthode pour les calculs
+% ============================================================
+\section*{Conseils pour les calculs}\vspace{-6pt}
+\addcontentsline{toc}{part}{Conseils pour les calculs}
+\markboth{Conseils pour les calculs}{}
+
+\newcommand{\conseil}[2]{%
+  \begin{tcolorbox}[enhanced,colback=fond,colframe=fond,arc=5pt,boxrule=0pt,
+      left=8pt,right=8pt,top=3pt,bottom=3pt,before skip=3pt,after skip=3pt,
+      borderline west={3pt}{0pt}{accent}]
+    \small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}%
+    {\ui\bfseries\color{accent}#1}\par\vspace{1pt}
+    #2
+  \end{tcolorbox}}
+
+\conseil{1. Un brouillon dédié, dès le départ}{%
+  Recopiez les équations du modèle sur une feuille à part : vous les aurez toujours sous les yeux,
+  sans vous perdre dans vos copies. Gardez cette feuille pour tout l'exercice.}
+
+\conseil{2. Commencez le graphique tout de suite}{%
+  Sur ce même brouillon, tracez dès le début le graphique demandé à la fin, puis complétez-le
+  au fil des termes (CT, MT, LT), en suivant les hypothèses données en cas d'indétermination.
+  À la fin, il ne reste qu'à le recopier au propre.}
+
+\conseil{3. Lisez les chocs avant de calculer}{%
+  Le sens des chocs vous donne d'avance :
+  \begin{itemize}[leftmargin=14pt,topsep=2pt,itemsep=1pt]
+    \item l'\textbf{excès} de court terme (de demande ou d'offre), donc le \textbf{signe attendu de $\dd P$ à MT}
+          et de $\dd W$ à LT : un bon contrôle de vos résultats ;
+    \item l'\textbf{équation à utiliser pour le taux d'intérêt $R$}, IS ou LM : prenez celle qui contient
+          le moins d'endogènes et d'exogènes (n'oubliez pas qu'à MT, $P$ s'ajoute aux endogènes de LM).
+  \end{itemize}}
+
+\conseil{4. L'emploi en premier}{%
+  Différenciez la fonction de production dès le début : la relation entre $\dd n$ et $\dd y$
+  (et les chocs d'offre éventuels) est la même à tous les termes. Une fois écrite, elle sert à CT, MT et LT.}
+
+\conseil{5. Écrivez une seule fois $\dd y^d$ et $\dd y^s$}{%
+  Différenciez la quasi-demande et la quasi-offre une fois pour toutes, dans le cas général :
+  \[\dd y^d=\frac{\partial y^d}{\partial P}\,\dd P+\sum\frac{\partial y^d}{\partial x}\,\dd x,
+    \qquad
+    \dd y^s=\frac{\partial y^s}{\partial P}\,\dd P+\frac{\partial y^s}{\partial W}\,\dd W+\sum\frac{\partial y^s}{\partial x}\,\dd x.\]
+  Ces deux expressions servent à tous les termes : à CT, $\dd P=0$ ; à MT, n'oubliez pas que $\dd y^d$
+  intègre aussi $\dd P$ (et $\dd W$ si $W$ entre dans la demande).}
+
+\conseil{6. $\dd P$ à MT en une ligne}{%
+  En égalisant $\dd y^d=\dd y^s$ à MT ($W$ inchangé depuis le CT) :
+  \[\dd P\MT=\frac{\dd y^d\CT-\dd y^s\CT}{\dfrac{\partial y^s}{\partial P}-\dfrac{\partial y^d}{\partial P}}.\]
+  Le numérateur est l'excès de court terme et le dénominateur est positif : le signe de $\dd P\MT$
+  est celui de l'excès (conseil~3).}
+
+\conseil{7. Sans indexation : $\dd y\LT=\dd y^s\CT$}{%
+  Si le salaire réel désiré est fixe ($W=\gamma P$, avec $\gamma$ non choqué), la production de long terme
+  est celle de l'offre de court terme : $\dd y\LT=\dd y^s\CT$, déjà calculé. Un choc permanent sur $W_0$
+  ne change rien ($\dd\gamma=\frac{\dd W_0}{P_0}$).\par\smallskip
+  Sinon (indexation sur $a$, salaire qui dépend de $\frac{n}{\bar n}$, choc sur $\gamma$, choc transitoire
+  sur $W_0$) : remplacez $\frac{W}{P}$ par la SD dans l'offre et recalculez $y^s$.}
+
+\conseil{8. Passez par le logarithme (si vous êtes à l'aise)}{%
+  Pour les équations en produits ou en puissances (FP, prix désirés, quasi-offre\dots), différenciez
+  le logarithme : $\dd\ln y = \frac{\dd y}{y}$. Les dérivées sont plus simples et l'évaluation au v.e.i.
+  plus rapide.\par\smallskip
+  \emph{Exemple :} $y=a\,n^{\alpha} \;\Rightarrow\; \frac{\dd y}{y}=\frac{\dd a}{a}+\alpha\,\frac{\dd n}{n}$.}
+
+\conseil{9. Si vous avez le temps : vérifiez l'équilibre initial}{%
+  Retrouver les valeurs du v.e.i. à partir des équations ($\frac{W}{P}$ par SD, $y^s$ par PD,
+  puis $P$ par $y^d=y^s$, $W$, $n$ par FP et $R$ par IS ou LM) garantit que vos équations sont justes
+  avant de différencier.}

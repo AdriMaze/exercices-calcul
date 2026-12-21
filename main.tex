@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambule}
+
+% Décommenter pour afficher les corrigés
+% \corrigetrue
+
+\begin{document}
+
+% ------------------------------------------------------------
+%  Page de garde
+% ------------------------------------------------------------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \shade[left color=bandeauA,right color=bandeauB] (current page.north west) rectangle
+    ([yshift=-9cm]current page.north east);
+  \node[anchor=north west,text=encre,align=left,font=\ui]
+    at ([xshift=2.2cm,yshift=-3cm]current page.north west)
+    {{\large\bfseries\color{accent} MACROÉCONOMIE L2 \textbullet{} S1}\\[10pt]
+     {\fontsize{30}{34}\selectfont\bfseries Exercices de calcul}\\[8pt]
+     {\Large\color{gris} Chocs à court, moyen et long terme}\\[18pt]
+     {\large\bfseries Adriel Mazère}};
+\end{tikzpicture}
+\vspace*{7.5cm}
+
+{\ui\small\color{gris}
+\pastille{ct}{CT}~prix et salaires fixes \quad
+\pastille{mt}{MT}~prix flexibles \quad
+\pastille{lt}{LT}~prix et salaires flexibles\par\smallskip
+Difficulté~: de {\color{etoile}\etoiles{0.5}} à {\color{etoile}\etoiles{5}}}
+
+\vspace{1cm}
+\hypertarget{sommaire}{}
+{\ui\renewcommand{\contentsname}{Sommaire}\tableofcontents}
+
+\clearpage
+\input{conseils}
+\clearpage
+\input{catalogue-chocs}
+\input{catalogue-chocs-envisageables}
+
+% ------------------------------------------------------------
+%  Exercices (générés par outils/generer.py)
+% ------------------------------------------------------------
+\input{exercices/partie1}
+\input{exercices/partie2}
+\input{exercices/partie3}
+\input{exercices/partie4}
+\input{exercices/partie5}
+
+\end{document}

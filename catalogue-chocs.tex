@@ -1,0 +1,61 @@
+% ============================================================
+%  Catalogue des chocs tombés dans les documents fournis
+%  (dossiers 2, 4, 5, 6, 7, 8) -- une ligne par variable
+% ============================================================
+\newcommand{\groupe}[1]{%
+  \rowcolor{fond}\multicolumn{4}{@{}l}{\ui\footnotesize\bfseries\color{accent}#1}\\}
+\newcommand{\Dem}{\pastille{ct}{Demande}}
+\newcommand{\Off}{\pastille{mt}{Offre}}
+\newcommand{\DO}{\pastille{choc}{D + O}}
+
+\section*{Catalogue des chocs}
+\addcontentsline{toc}{part}{Catalogue des chocs}
+\markboth{Catalogue des chocs}{}
+
+{\small\color{gris}
+Une ligne par variable choquée (tous signes confondus).
+Sources : TD = corrections d'exos (dossier 2), I = interros (4),
+CC = contrôles continus (5), C = exos de calcul (6, C-diff = exo difficile),
+EF = examens finaux / partiels (7), S = exos supplémentaires (8).
+Les CC de 2026 (CC1 26, CC2 26) ne figurent pas dans les dossiers.\par}
+
+\smallskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{5.2cm} c X@{}}
+\toprule
+{\ui\bfseries Choc} & {\ui\bfseries Description} & {\ui\bfseries Type} & {\ui\bfseries Sources} \\
+\midrule
+\groupe{Politique budgétaire et fiscale}
+$\dd g$ & Dépenses publiques (financées par emprunt) & \Dem & TD4, TD7, CC1 21, CC1 25, CC2 22, CC2 ELB 17, CC2 ELB 19, EF 18, C1, S7, S13, S14 \\
+$\dd g=\dd t$ & Dépenses financées par l'impôt & \Dem & TD4, I 22-23, CC MIDO 21, C2, S8 \\
+$\dd g=\dd\Mbar$ & Dépenses financées par création monétaire & \Dem & TD4 \\
+$\dd t$ & Impôts forfaitaires & \Dem & I 21-22, CC MIDO 21, CC2 20, CC2 24, C3, C5, S9 \\
+$\dd t_1,\ \dd t_2$ & Taux d'imposition par type de ménage & \Dem & CC1 23, EF 24 \\
+$\dd\beta$ & Répartition du revenu entre types de ménages & \Dem & CC1 23 \\
+$\dd g$ productive & Dépense publique qui accroît la productivité ($a$ dépend de $g$) & \DO & EF 21, S22 \\
+$\dd t$ (cotisations) & Taux des cotisations sociales reversées aux salariés & \DO & EF 17 \\
+\groupe{Politique monétaire}
+$\dd\Mbar$ & Masse monétaire & \Dem & TD5, TD7, I 23-24, CC LSO 11, CC1 ELB 15, CC2 ELB 17, CC2 20, CC1 21, CC1 22, CC2 23, CC1 25, CC2 26, EF 16, EF 18, EF 22, EF 23, C4, C5, S10, S18 \\
+$\dd\mu$ & Taux de croissance de la masse monétaire & \Dem & EF 11, S24 \\
+$\dd\Mbar^{e}$ & Masse monétaire anticipée ($P$, $W$ fixés sur les anticipations) & \Off & CC LSO 11, CC2 ELB 17, EF 22, S19 \\
+\groupe{Comportements privés}
+$\dd\bar\imath,\ \dd k,\ \dd b$ & Investissement autonome & \Dem & TD2, CC1 ELB 15, S16 \\
+$\dd\bar c$ & Consommation autonome (confiance) & \Dem & S11 \\
+$\dd s$ & Taux d'épargne & \Dem & TD3, CC1 24, EF MIDO 07 \\
+$\dd c$ & Propension à consommer & \Dem & CC1 ELB 17 \\
+$\dd m,\ \dd m_0$ & Demande de monnaie & \Dem & TD5, CC1 ELB 17, CC1 Sadok 21, EF MIDO 08 \\
+$\dd\Omega,\ \dd B_0$ & Patrimoine des ménages & \Dem & CC1 22, CC1 ELB 21, CC2 25, EF 09, EF 23, EF MIDO 09, S20, S21 \\
+$\dd\pi$ & Inflation anticipée & \Dem & CC2 21 \\
+$\dd\sigma$ & Prime de risque (notée $s$ dans le sujet) & \Dem & CC1 26 \\
+$\dd V$ & Prix du pétrole (revenu pétrolier des ménages) & \Dem & EF 15 \\
+\groupe{Offre}
+$\dd a,\ \dd A,\ \dd Z$ & Productivité globale des facteurs & \Off & TD8, I 23-24, CC2 Sadok 21, CC2 ELB 17, CC2 ELB 19, CC2 21, CC2 22, CC2 23, CC2 24, CC2 26, EF 18, EF 23, S12, S14, S16, S18 \\
+ & \quad idem, avec $c=\frac{Wn}{P}$ & \DO & CC2 ELB 16, EF 25, C-diff \\
+$\dd m$ & Taux de marge & \Off & CC2 25 \\
+$\dd W_0$ & Salaire nominal initial & \Off & TD9, EF 16, EF 18, EF 23, EF 24, S13 \\
+ & \quad idem, avec $c=\frac{Wn}{P}$ & \DO & CC2 ELB 16, EF 25, C-diff, S17 \\
+$\dd K$ & Stock de capital & \Off & EF 16 \\
+$\dd E$ & Taux de change (bien de production importé) & \DO & EF 15, S15 \\
+\bottomrule
+\end{tabularx}}

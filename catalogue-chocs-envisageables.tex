@@ -1,0 +1,52 @@
+% ============================================================
+%  Catalogue des chocs envisageables : variables jamais choquées
+% ============================================================
+\clearpage
+\section*{Chocs envisageables}
+\addcontentsline{toc}{part}{Chocs envisageables}
+\markboth{Chocs envisageables}{}
+
+{\small\color{gris}
+Variables qui n'ont jamais été choquées dans les documents fournis, mais que l'on
+peut introduire dans le cadre du modèle (IS, LM, FP, PD, SD) avec un habillage
+d'actualité. La traduction proposée est une suggestion.
+Colonne « Proche de » : annale dont la technique de calcul est la plus proche.\par}
+
+\smallskip
+{\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l X c >{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+{\ui\bfseries Choc} & {\ui\bfseries Actualité \textrightarrow{} traduction dans le modèle} & {\ui\bfseries Type} & {\ui\bfseries Proche de} \\
+\midrule
+\groupe{Politique budgétaire et fiscale}
+$\dd\tau_y$ & Taux d'impôt proportionnel sur le revenu : $t=\tau_y\,y$ (pivote IS) & \Dem & CC1 23 \\
+$\dd\gamma_g$ & Dépense publique proportionnelle au revenu : $g=\gamma_g\,y$ & \Dem & CC1 24 \\
+$\dd\tau_V$ & Hausse de la TVA (« TVA sociale ») : $P=(1+m)(1+\tau_V)\frac{W}{f'(n)}$ & \Off & CC2 25 \\
+$\dd\tau_\Omega$ & Taxe sur le patrimoine : $c=\ldots+\kappa(1-\tau_\Omega)\frac{\Omega}{P}$ & \Dem & CC2 25 \\
+$\dd\tau_s$ & Impôt sur les sociétés : $i=(1-\tau_s)\,\bar\imath-bR$ & \Dem & TD2 \\
+$\dd\tau_C$ & Taxe carbone sur la production (coût unitaire), éventuellement reversée aux ménages & \Off\ / \DO & EF 17 \\
+$\dd s_e$ & Subvention à l'embauche (type CICE) : coût du travail $W(1-s_e)$ & \Off & EF 17 \\
+$\dd B$ & Revenus d'intérêts de la dette détenue par les ménages : $c=\ldots+\kappa\frac{RB}{P}$ & \Dem & EF 23 \\
+\groupe{Monnaie et finance}
+$\dd b_R$ & Conditions de crédit : sensibilité de l'investissement au taux, $i=\bar\imath-b_R R$ & \Dem & CC1 21 \\
+$\dd\phi$ & Multiplicateur monétaire : $\Mbar=\phi\,\bar B_{\text{base}}$ (crédit bancaire) & \Dem & TD5 \\
+$\dd k$ & Sensibilité de la demande de monnaie au revenu (paiement sans contact, euro numérique) & \Dem & TD5 \\
+$\dd\ell_R$ & Sensibilité de la demande de monnaie au taux (cryptos, euro numérique) & \Dem & CC1 22 \\
+$\dd\theta_T$ & Règle de Taylor : $R=\bar R+\theta_T(P-P^{*})$, $\Mbar$ endogène & \Dem & CC2 ELB 19 \\
+\groupe{Comportements privés}
+$\dd v$ & Effet accélérateur : $i=\bar\imath+v\,y-bR$ & \Dem & TD2 \\
+$\dd\kappa$ & Sensibilité de la consommation au patrimoine (effet richesse) & \Dem & CC2 25 \\
+\groupe{Offre et marché du travail}
+$\dd p_E$ & Prix de l'énergie importée (facture des ménages et coût des firmes) & \DO & EF 15 \\
+$\dd q$ & Prix mondial des intrants importés (pénuries, fret) : $P=(1+m)\big(\frac{W}{f'(n)}+q\,P\big)$ & \Off & EF 15 \\
+$\dd e$ & Intensité énergétique de la production (sobriété, efficacité énergétique) & \Off & EF 15 \\
+$\dd\tau$ & Droits de douane sur les intrants importés & \Off & EF 15 \\
+$\dd h$ & Durée du travail : $y=f(h\,n)$ (semaine de 4 jours, heures supplémentaires) & \Off\ / \DO & EF 16 \\
+$\dd\gamma$ & Salaire réel désiré (revendications, revalorisation du SMIC réel) & \Off\ / \DO & TD9 \\
+$\dd\lambda$ & Degré d'indexation des salaires sur la productivité & \Off\ / \DO & EF 25 \\
+$\dd\bar n$ & Population active (retraites, immigration), quand $\frac{W}{P}$ dépend du chômage & \Off\ / \DO & CC1 ELB 15/17 \\
+$\dd\varphi$ & IA : efficacité de l'investissement sur la productivité, $a=a_0+\varphi\,i$ ($\varphi$ n'entre pas dans $i$ ; un choc $\dd\bar\imath$ serait, lui, \DO) & \Off\ / \DO & EF 21 \\
+\bottomrule
+\end{tabularx}
+}
